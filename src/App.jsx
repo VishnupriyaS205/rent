@@ -13,6 +13,9 @@ function App() {
   const [searchText, setSearchText] = useState("");
   const [typeFilter, setTypeFilter] = useState("all");
 
+  // New feature: maximum rent filter
+  const [maxRent, setMaxRent] = useState("all");
+
   // Saved listings
   const [savedIds, setSavedIds] = useState(() => {
     const saved = localStorage.getItem("savedListings");
@@ -37,7 +40,7 @@ function App() {
     localStorage.setItem("recentlyViewed", JSON.stringify(recentlyViewed));
   }, [recentlyViewed]);
 
-  // Save or remove a listing
+  // Save or remove listing
   function toggleSave(id) {
     setSavedIds((currentSavedIds) => {
       if (currentSavedIds.includes(id)) {
@@ -56,7 +59,6 @@ function App() {
         ...currentRecentlyViewed.filter((viewedId) => viewedId !== id),
       ];
 
-      // Keep only the last 5 listings
       return updatedList.slice(0, 5);
     });
   }
@@ -69,7 +71,9 @@ function App() {
 
     const matchesType = typeFilter === "all" || listing.type === typeFilter;
 
-    return matchesSearch && matchesType;
+    const matchesRent = maxRent === "all" || listing.rent <= Number(maxRent);
+
+    return matchesSearch && matchesType && matchesRent;
   });
 
   return (
@@ -94,6 +98,12 @@ function App() {
               savedIds={savedIds}
               onToggleSave={toggleSave}
               recentlyViewed={recentlyViewed}
+              searchText={searchText}
+              setSearchText={setSearchText}
+              typeFilter={typeFilter}
+              setTypeFilter={setTypeFilter}
+              maxRent={maxRent}
+              setMaxRent={setMaxRent}
             />
           }
         />
