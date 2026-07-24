@@ -48,6 +48,11 @@ function App() {
     });
   }
 
+  // Clear all saved listings
+  function clearSavedListings() {
+    setSavedIds([]);
+  }
+
   // Track recently viewed listings
   function addToRecentlyViewed(id) {
     setRecentlyViewed((currentRecentlyViewed) => {
@@ -109,6 +114,7 @@ function App() {
               listings={listings}
               savedIds={savedIds}
               onToggleSave={toggleSave}
+              onClearSaved={clearSavedListings}
             />
           }
         />
