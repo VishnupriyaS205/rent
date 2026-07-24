@@ -93,10 +93,7 @@ function App() {
               listings={filteredListings}
               savedIds={savedIds}
               onToggleSave={toggleSave}
-              searchText={searchText}
-              setSearchText={setSearchText}
-              typeFilter={typeFilter}
-              setTypeFilter={setTypeFilter}
+              recentlyViewed={recentlyViewed}
             />
           }
         />

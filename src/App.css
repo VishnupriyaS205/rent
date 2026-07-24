@@ -226,3 +226,58 @@ button {
 .recent-card:hover {
   transform: translateY(-4px);
 }
+.recently-viewed {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.recently-viewed h2 {
+  margin-bottom: 20px;
+}
+
+.recently-viewed-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(220px, 1fr)
+  );
+  gap: 20px;
+}
+
+.recent-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.recent-card:hover {
+  transform: translateY(-4px);
+}
+
+.recent-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.recent-card-content {
+  padding: 16px;
+}
+
+.recent-card-content h3 {
+  margin-bottom: 8px;
+}
+
+.recent-card-content p {
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.recent-card-content a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+}
