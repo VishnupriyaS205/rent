@@ -50,7 +50,13 @@ function App() {
       return [...currentSavedIds, id];
     });
   }
-
+  function clearSavedListings() {
+    setSavedIds([]);
+  }
+  // Clear all recently viewed listings
+  function clearRecentlyViewed() {
+    setRecentlyViewed([]);
+  }
   // Track recently viewed listings
   function addToRecentlyViewed(id) {
     setRecentlyViewed((currentRecentlyViewed) => {
@@ -90,6 +96,7 @@ function App() {
 
       <Routes>
         {/* Browse Page */}
+
         <Route
           path="/"
           element={
@@ -97,17 +104,15 @@ function App() {
               listings={filteredListings}
               savedIds={savedIds}
               onToggleSave={toggleSave}
-              recentlyViewed={recentlyViewed}
               searchText={searchText}
               setSearchText={setSearchText}
               typeFilter={typeFilter}
               setTypeFilter={setTypeFilter}
-              maxRent={maxRent}
-              setMaxRent={setMaxRent}
+              recentlyViewed={recentlyViewed}
+              onClearRecentlyViewed={clearRecentlyViewed}
             />
           }
         />
-
         {/* Saved Page */}
         <Route
           path="/saved"
@@ -116,6 +121,7 @@ function App() {
               listings={listings}
               savedIds={savedIds}
               onToggleSave={toggleSave}
+              onClearSaved={clearSavedListings}
             />
           }
         />

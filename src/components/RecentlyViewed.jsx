@@ -1,7 +1,11 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
-const RecentlyViewed = ({ listings, recentlyViewed }) => {
+const RecentlyViewed = ({
+  listings,
+  recentlyViewed,
+  onClearRecentlyViewed,
+}) => {
   const recentListings = recentlyViewed
     .map((id) => listings.find((listing) => listing.id === id))
     .filter(Boolean);
@@ -12,7 +16,11 @@ const RecentlyViewed = ({ listings, recentlyViewed }) => {
 
   return (
     <section className="recently-viewed">
-      <h2>Recently Viewed</h2>
+      <div className="recently-viewed-header">
+        <h2>Recently Viewed</h2>
+
+        <button onClick={onClearRecentlyViewed}>Clear History</button>
+      </div>
 
       <div className="recently-viewed-grid">
         {recentListings.map((listing) => (

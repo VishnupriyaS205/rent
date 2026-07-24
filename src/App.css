@@ -208,10 +208,7 @@ button {
 
 .recently-viewed-grid {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(220px, 1fr)
-  );
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 20px;
 }
 
@@ -238,10 +235,7 @@ button {
 
 .recently-viewed-grid {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(220px, 1fr)
-  );
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 20px;
 }
 
@@ -280,4 +274,21 @@ button {
   color: var(--primary);
   text-decoration: none;
   font-weight: 500;
+}
+.recently-viewed-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.recently-viewed-header button {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.recently-viewed-header button:hover {
+  color: var(--primary);
+  border-color: var(--primary);
 }
