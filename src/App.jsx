@@ -13,16 +13,29 @@ function App() {
   const [searchText, setSearchText] = useState("");
   const [typeFilter, setTypeFilter] = useState("all");
 
+  // Saved listings
   const [savedIds, setSavedIds] = useState(() => {
     const saved = localStorage.getItem("savedListings");
 
     return saved ? JSON.parse(saved) : [];
   });
 
-  // Save updated listings to localStorage
+  // Recently viewed listings
+  const [recentlyViewed, setRecentlyViewed] = useState(() => {
+    const recent = localStorage.getItem("recentlyViewed");
+
+    return recent ? JSON.parse(recent) : [];
+  });
+
+  // Save saved listings to localStorage
   useEffect(() => {
     localStorage.setItem("savedListings", JSON.stringify(savedIds));
   }, [savedIds]);
+
+  // Save recently viewed listings to localStorage
+  useEffect(() => {
+    localStorage.setItem("recentlyViewed", JSON.stringify(recentlyViewed));
+  }, [recentlyViewed]);
 
   // Save or remove a listing
   function toggleSave(id) {
@@ -32,6 +45,19 @@ function App() {
       }
 
       return [...currentSavedIds, id];
+    });
+  }
+
+  // Track recently viewed listings
+  function addToRecentlyViewed(id) {
+    setRecentlyViewed((currentRecentlyViewed) => {
+      const updatedList = [
+        id,
+        ...currentRecentlyViewed.filter((viewedId) => viewedId !== id),
+      ];
+
+      // Keep only the last 5 listings
+      return updatedList.slice(0, 5);
     });
   }
 
@@ -59,6 +85,7 @@ function App() {
       </header>
 
       <Routes>
+        {/* Browse Page */}
         <Route
           path="/"
           element={
@@ -74,6 +101,7 @@ function App() {
           }
         />
 
+        {/* Saved Page */}
         <Route
           path="/saved"
           element={
@@ -85,6 +113,7 @@ function App() {
           }
         />
 
+        {/* Listing Detail Page */}
         <Route
           path="/listings/:id"
           element={
@@ -92,10 +121,12 @@ function App() {
               listings={listings}
               savedIds={savedIds}
               onToggleSave={toggleSave}
+              onView={addToRecentlyViewed}
             />
           }
         />
 
+        {/* Inquiry Page */}
         <Route
           path="/inquiry/:id"
           element={<InquiryPage listings={listings} />}
